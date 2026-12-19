@@ -290,23 +290,23 @@
       }
 
       return `
-        <svg width="${size}" height="${size}" viewBox="0 0 200 200" class="avatar-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${size}" height="${size}" viewBox="0 0 200 200" shape-rendering="crispEdges" class="avatar-svg" xmlns="http://www.w3.org/2000/svg">
           ${defs}
           ${bgSvg}
           ${capeBack}
-          <!-- 목 & 팔 -->
-          <rect x="92" y="112" width="16" height="14" rx="6" fill="url(#${uid}skin)"/>
-          <circle cx="62" cy="146" r="10" fill="url(#${uid}skin)" stroke="#E5A97C" stroke-width="1.2"/>
-          <circle cx="138" cy="146" r="10" fill="url(#${uid}skin)" stroke="#E5A97C" stroke-width="1.2"/>
+          <!-- 목 & 팔 (픽셀 아웃라인) -->
+          <rect x="92" y="112" width="16" height="14" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="52" y="136" width="18" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="130" y="136" width="18" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
           ${outfitSvg}
           <!-- 귀 -->
-          <circle cx="62" cy="88" r="8" fill="url(#${uid}skin)" stroke="#E5A97C" stroke-width="1.2"/>
-          <circle cx="138" cy="88" r="8" fill="url(#${uid}skin)" stroke="#E5A97C" stroke-width="1.2"/>
-          <!-- 머리 -->
-          <circle cx="100" cy="86" r="38" fill="url(#${uid}skin)" stroke="#E5A97C" stroke-width="1.5"/>
+          <rect x="56" y="78" width="12" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="132" y="78" width="12" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
+          <!-- 머리 (16비트 픽셀 외곽선) -->
+          <circle cx="100" cy="86" r="38" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="3.2"/>
           <!-- 자연스러운 앞머리 & 옆머리 -->
-          <path d="M60 84 Q60 44 100 44 Q140 44 140 84 Q128 66 114 68 Q106 58 98 68 Q84 60 72 70 Q64 76 60 84 Z" fill="url(#${uid}hair)"/>
-          <path d="M78 55 Q98 48 118 55" fill="none" stroke="#78492A" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          <path d="M60 84 Q60 44 100 44 Q140 44 140 84 Q128 66 114 68 Q106 58 98 68 Q84 60 72 70 Q64 76 60 84 Z" fill="url(#${uid}hair)" stroke="#2B1E1A" stroke-width="2.5"/>
+          <path d="M78 55 Q98 48 118 55" fill="none" stroke="#78492A" stroke-width="2.5" stroke-linecap="square" opacity="0.7"/>
           ${faceSvg}
           ${hatSvg}
           ${propSvg}
@@ -465,7 +465,7 @@
       }
 
       return `
-        <svg width="${size}" height="${size}" viewBox="0 0 120 115" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${size}" height="${size}" viewBox="0 0 120 115" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
           ${soilBase}
           ${plantSvg}
         </svg>
@@ -482,24 +482,26 @@
       const hasWindmill = decors.includes('fdecor_windmill');
 
       return `
-        <svg viewBox="0 0 760 150" class="farm-scene-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 760 150" shape-rendering="crispEdges" class="farm-scene-svg" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="${uid}fsky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7DD3FC"/>
-              <stop offset="100%" stop-color="#E0F2FE"/>
+              <stop offset="0%" stop-color="#5BB5FF"/>
+              <stop offset="100%" stop-color="#BEE7FF"/>
             </linearGradient>
           </defs>
-          <rect width="760" height="150" rx="18" fill="url(#${uid}fsky)"/>
-          <!-- 햇님 & 구름 -->
-          <circle cx="690" cy="36" r="22" fill="#FDE047"/>
-          <circle cx="690" cy="36" r="30" fill="#FDE047" opacity="0.25"/>
-          <g fill="#FFFFFF" opacity="0.9">
-            <circle cx="110" cy="38" r="14"/><circle cx="128" cy="34" r="18"/><circle cx="146" cy="40" r="13"/>
-            <circle cx="420" cy="30" r="12"/><circle cx="436" cy="27" r="15"/><circle cx="452" cy="32" r="11"/>
+          <rect width="760" height="150" fill="url(#${uid}fsky)"/>
+          <!-- 픽셀 햇님 & 구름 -->
+          <rect x="668" y="16" width="40" height="40" fill="#FDE047" stroke="#2B1E1A" stroke-width="3"/>
+          <g fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2">
+            <rect x="92" y="28" width="60" height="22"/>
+            <rect x="106" y="18" width="32" height="14"/>
+            <rect x="396" y="22" width="52" height="18"/>
+            <rect x="408" y="14" width="28" height="10"/>
           </g>
-          <!-- 초록 언덕 -->
-          <path d="M0 112 Q180 78 390 105 T760 95 L760 150 L0 150 Z" fill="#86EFAC"/>
-          <path d="M0 124 Q240 102 500 122 T760 116 L760 150 L0 150 Z" fill="#4ADE80"/>
+          <!-- 픽셀 초록 언덕 -->
+          <rect x="0" y="102" width="760" height="48" fill="#4ADE80"/>
+          <rect x="0" y="122" width="760" height="28" fill="#22C55E"/>
+          <line x1="0" y1="102" x2="760" y2="102" stroke="#2B1E1A" stroke-width="3"/>
 
           <!-- 풍차 -->
           ${hasWindmill ? `
