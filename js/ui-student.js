@@ -3,7 +3,7 @@
 window.KKUM_STUDENT_UI = {
   shopCategory: 'all',
   previewEquipped: null,
-  closetSlot: 'bg',
+  closetSlot: 'hair',
   selectedPlotIndex: 0,
 
   render(student, activeTab, appActions) {

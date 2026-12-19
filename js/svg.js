@@ -12,8 +12,11 @@
       const uid = nextUid();
       const eq = equipped || {};
       const bg = eq.bg || 'bg_meadow';
-      const outfit = eq.outfit || 'outfit_basic';
+      const hair = eq.hair || 'hair_short';
       const face = eq.face || 'face_smile';
+      const top = eq.top || 'top_basic';
+      const bottom = eq.bottom || 'bottom_basic';
+      const shoes = eq.shoes || 'shoes_basic';
       const hat = eq.hat || 'hat_none';
       const prop = eq.prop || 'prop_none';
       const pet = eq.pet || 'pet_none';
@@ -24,10 +27,6 @@
           <linearGradient id="${uid}skin" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#FFE4C4"/>
             <stop offset="100%" stop-color="#F7C59F"/>
-          </linearGradient>
-          <linearGradient id="${uid}hair" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#4A2C18"/>
-            <stop offset="100%" stop-color="#2B170B"/>
           </linearGradient>
           <linearGradient id="${uid}sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#7DD3FC"/>
@@ -57,161 +56,269 @@
       let bgSvg = '';
       if (bg === 'bg_sky') {
         bgSvg = `
-          <rect width="200" height="200" rx="28" fill="url(#${uid}sky)"/>
-          <g fill="#FFFFFF" opacity="0.92">
-            <circle cx="42" cy="46" r="15"/><circle cx="58" cy="42" r="18"/><circle cx="74" cy="48" r="13"/>
-            <circle cx="144" cy="58" r="14"/><circle cx="160" cy="54" r="18"/><circle cx="174" cy="60" r="12"/>
+          <rect width="200" height="200" fill="url(#${uid}sky)"/>
+          <g fill="#FFFFFF" stroke="#2B1E1A" stroke-width="1.5">
+            <rect x="26" y="32" width="38" height="16"/><rect x="34" y="24" width="22" height="10"/>
+            <rect x="134" y="42" width="42" height="16"/><rect x="144" y="34" width="22" height="10"/>
           </g>
-          <path d="M0 164 Q55 144 115 160 T200 156 L200 200 L0 200 Z" fill="#4ADE80"/>
-          <path d="M0 174 Q100 158 200 172 L200 200 L0 200 Z" fill="#22C55E"/>
+          <rect x="0" y="164" width="200" height="36" fill="#4ADE80"/>
+          <rect x="0" y="176" width="200" height="24" fill="#22C55E"/>
+          <line x1="0" y1="164" x2="200" y2="164" stroke="#2B1E1A" stroke-width="2"/>
         `;
       } else if (bg === 'bg_sunset') {
         bgSvg = `
-          <rect width="200" height="200" rx="28" fill="url(#${uid}sunset)"/>
-          <circle cx="152" cy="56" r="24" fill="#FEF08A" opacity="0.9"/>
-          <circle cx="152" cy="56" r="32" fill="#FEF08A" opacity="0.28"/>
-          <path d="M0 162 Q95 138 200 162 L200 200 L0 200 Z" fill="#15803D"/>
-          <path d="M0 174 Q105 156 200 176 L200 200 L0 200 Z" fill="#166534"/>
+          <rect width="200" height="200" fill="url(#${uid}sunset)"/>
+          <rect x="140" y="28" width="32" height="32" fill="#FEF08A" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="0" y="164" width="200" height="36" fill="#15803D"/>
+          <line x1="0" y1="164" x2="200" y2="164" stroke="#2B1E1A" stroke-width="2"/>
         `;
       } else if (bg === 'bg_star') {
         bgSvg = `
-          <rect width="200" height="200" rx="28" fill="url(#${uid}night)"/>
-          <circle cx="156" cy="44" r="16" fill="#FEF08A"/>
-          <circle cx="163" cy="40" r="14" fill="url(#${uid}night)"/>
+          <rect width="200" height="200" fill="url(#${uid}night)"/>
+          <circle cx="156" cy="40" r="14" fill="#FEF08A"/>
+          <circle cx="163" cy="36" r="12" fill="url(#${uid}night)"/>
           <g fill="#FEF08A">
-            <circle cx="34" cy="34" r="2.2"/><circle cx="64" cy="24" r="1.8"/><circle cx="110" cy="30" r="2.5"/>
-            <circle cx="176" cy="82" r="2"/><circle cx="28" cy="88" r="2.2"/><circle cx="168" cy="118" r="1.8"/>
+            <rect x="30" y="28" width="4" height="4"/><rect x="64" y="20" width="4" height="4"/><rect x="110" y="26" width="5" height="5"/>
+            <rect x="172" y="76" width="4" height="4"/><rect x="24" y="84" width="4" height="4"/>
           </g>
-          <path d="M0 166 Q100 148 200 166 L200 200 L0 200 Z" fill="#14532D"/>
+          <rect x="0" y="164" width="200" height="36" fill="#14532D"/>
+          <line x1="0" y1="164" x2="200" y2="164" stroke="#2B1E1A" stroke-width="2"/>
         `;
       } else {
         bgSvg = `
-          <rect width="200" height="200" rx="28" fill="url(#${uid}meadow)"/>
-          <circle cx="160" cy="40" r="19" fill="#FDE047" opacity="0.92"/>
-          <circle cx="160" cy="40" r="26" fill="#FDE047" opacity="0.25"/>
-          <path d="M0 162 Q55 144 120 158 T200 156 L200 200 L0 200 Z" fill="#86EFAC"/>
-          <path d="M0 174 Q100 160 200 174 L200 200 L0 200 Z" fill="#4ADE80"/>
+          <rect width="200" height="200" fill="url(#${uid}meadow)"/>
+          <rect x="148" y="22" width="30" height="30" fill="#FDE047" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="0" y="164" width="200" height="36" fill="#86EFAC"/>
+          <rect x="0" y="176" width="200" height="24" fill="#4ADE80"/>
+          <line x1="0" y1="164" x2="200" y2="164" stroke="#2B1E1A" stroke-width="2"/>
         `;
       }
 
       // 망토 뒤 레이어
-      const capeBack = outfit === 'outfit_cape'
-        ? `<path d="M64 122 L38 186 Q100 194 162 186 L136 122 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
-           <path d="M68 124 L48 182 Q100 188 152 182 L132 124 Z" fill="#FBBF24" opacity="0.5"/>`
+      const capeBack = top === 'top_cape'
+        ? `<path d="M68 108 L42 162 L158 162 L132 108 Z" fill="#F59E0B" stroke="#2B1E1A" stroke-width="2.5"/>`
         : '';
 
-      // 의상
-      let outfitSvg = '';
-      if (outfit === 'outfit_farmer') {
-        outfitSvg = `
-          <path d="M66 130 Q66 120 78 120 L122 120 Q134 120 134 130 L136 184 L64 184 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
-          <path d="M72 138 L128 138 L132 184 L68 184 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
-          <rect x="76" y="120" width="10" height="22" rx="3" fill="#2563EB"/>
-          <rect x="114" y="120" width="10" height="22" rx="3" fill="#2563EB"/>
-          <circle cx="81" cy="142" r="3.2" fill="#FACC15" stroke="#B45309" stroke-width="1"/>
-          <circle cx="119" cy="142" r="3.2" fill="#FACC15" stroke="#B45309" stroke-width="1"/>
-          <rect x="86" y="150" width="28" height="20" rx="5" fill="#2563EB" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="3 2"/>
+      // 뒷머리 레이어 (단발, 양갈래, 웨이브, 핑크)
+      let hairBack = '';
+      if (hair === 'hair_bob') {
+        hairBack = `<rect x="60" y="60" width="80" height="48" rx="10" fill="#4A2C18" stroke="#2B1E1A" stroke-width="2.5"/>`;
+      } else if (hair === 'hair_twin') {
+        hairBack = `
+          <rect x="44" y="68" width="18" height="44" rx="4" fill="#3B2314" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="138" y="68" width="18" height="44" rx="4" fill="#3B2314" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="52" y="64" width="10" height="8" fill="#FB7185" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="138" y="64" width="10" height="8" fill="#FB7185" stroke="#2B1E1A" stroke-width="2"/>
         `;
-      } else if (outfit === 'outfit_hoodie') {
-        outfitSvg = `
-          <path d="M64 130 Q64 118 80 118 L120 118 Q136 118 136 130 L138 184 L62 184 Z" fill="#FB7185" stroke="#E11D48" stroke-width="1.5"/>
-          <path d="M78 120 Q100 138 122 120" fill="#F43F5E" stroke="#FFF1F2" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="92" y1="128" x2="90" y2="144" stroke="#FFF1F2" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="108" y1="128" x2="110" y2="144" stroke="#FFF1F2" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M78 152 L122 152 L118 176 L82 176 Z" fill="#F43F5E" stroke="#FDA4AF" stroke-width="1.2"/>
-          <!-- 미니 딸기 패치 -->
-          <path d="M100 158 C95 158 94 164 100 170 C106 164 105 158 100 158 Z" fill="#EF4444"/>
-          <path d="M97 158 L100 155 L103 158" fill="none" stroke="#4ADE80" stroke-width="2"/>
+      } else if (hair === 'hair_blonde') {
+        hairBack = `<rect x="56" y="58" width="88" height="54" rx="12" fill="#FACC15" stroke="#2B1E1A" stroke-width="2.5"/>`;
+      } else if (hair === 'hair_pink') {
+        hairBack = `<rect x="58" y="58" width="84" height="52" rx="12" fill="#F472B6" stroke="#2B1E1A" stroke-width="2.5"/>`;
+      }
+
+      // 앞머리 스타일
+      let hairFront = '';
+      if (hair === 'hair_blonde') {
+        hairFront = `<path d="M64 74 Q64 36 100 36 Q136 36 136 74 Q124 58 112 60 Q100 50 88 60 Q76 58 64 74 Z" fill="#FACC15" stroke="#2B1E1A" stroke-width="2.5"/>`;
+      } else if (hair === 'hair_pink') {
+        hairFront = `<path d="M64 74 Q64 36 100 36 Q136 36 136 74 Q124 58 112 60 Q100 50 88 60 Q76 58 64 74 Z" fill="#F472B6" stroke="#2B1E1A" stroke-width="2.5"/>`;
+      } else if (hair === 'hair_spiky') {
+        hairFront = `<polygon points="62,74 68,42 82,52 94,32 106,50 120,34 132,54 138,74 122,58 100,62 78,58" fill="#1F2937" stroke="#2B1E1A" stroke-width="2.5"/>`;
+      } else {
+        hairFront = `<path d="M64 74 Q64 36 100 36 Q136 36 136 74 Q124 56 112 60 Q102 50 96 60 Q82 54 64 74 Z" fill="#4A2C18" stroke="#2B1E1A" stroke-width="2.5"/>`;
+      }
+
+      // 하의 (y: 140 ~ 166)
+      let bottomSvg = '';
+      if (bottom === 'bottom_jeans') {
+        bottomSvg = `
+          <rect x="76" y="140" width="21" height="26" fill="#2563EB" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="103" y="140" width="21" height="26" fill="#2563EB" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="76" y="140" width="48" height="7" fill="#1D4ED8" stroke="#2B1E1A" stroke-width="2"/>
         `;
-      } else if (outfit === 'outfit_cape') {
-        outfitSvg = `
-          <path d="M66 130 Q66 120 78 120 L122 120 Q134 120 134 130 L136 184 L64 184 Z" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.5"/>
-          <path d="M76 120 L100 132 L124 120" fill="none" stroke="#FACC15" stroke-width="3"/>
-          <polygon points="100,138 104,147 114,147 106,153 109,162 100,156 91,162 94,153 86,147 96,147" fill="#FACC15" stroke="#B45309" stroke-width="1"/>
+      } else if (bottom === 'bottom_skirt') {
+        bottomSvg = `
+          <rect x="80" y="154" width="14" height="12" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="106" y="154" width="14" height="12" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2"/>
+          <polygon points="74,140 126,140 134,158 66,158" fill="#EF4444" stroke="#2B1E1A" stroke-width="2.5"/>
+          <line x1="86" y1="140" x2="82" y2="158" stroke="#FEF08A" stroke-width="2"/>
+          <line x1="100" y1="140" x2="100" y2="158" stroke="#FEF08A" stroke-width="2"/>
+          <line x1="114" y1="140" x2="118" y2="158" stroke="#FEF08A" stroke-width="2"/>
+        `;
+      } else if (bottom === 'bottom_overalls') {
+        bottomSvg = `
+          <rect x="76" y="140" width="21" height="26" fill="#3B82F6" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="103" y="140" width="21" height="26" fill="#3B82F6" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="76" y="114" width="48" height="32" fill="#3B82F6" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="80" y="108" width="8" height="12" fill="#2563EB" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="112" y="108" width="8" height="12" fill="#2563EB" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="82" y="122" width="4" height="4" fill="#FACC15"/>
+          <rect x="114" y="122" width="4" height="4" fill="#FACC15"/>
+        `;
+      } else if (bottom === 'bottom_sport') {
+        bottomSvg = `
+          <rect x="76" y="140" width="21" height="26" fill="#1F2937" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="103" y="140" width="21" height="26" fill="#1F2937" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="78" y="142" width="4" height="22" fill="#FACC15"/>
+          <rect x="118" y="142" width="4" height="22" fill="#FACC15"/>
         `;
       } else {
-        outfitSvg = `
-          <path d="M66 130 Q66 120 78 120 L122 120 Q134 120 134 130 L136 184 L64 184 Z" fill="#22C55E" stroke="#16A34A" stroke-width="1.5"/>
-          <path d="M84 120 Q100 131 116 120" fill="none" stroke="#DCFCE7" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="100" cy="150" r="12" fill="#DCFCE7"/>
-          <path d="M100 157 L100 146 M100 150 Q94 146 93 142 Q98 142 100 148 M100 149 Q106 145 107 141 Q102 141 100 147" fill="#22C55E" stroke="#15803D" stroke-width="1.4" stroke-linecap="round"/>
+        // bottom_basic
+        bottomSvg = `
+          <rect x="80" y="152" width="14" height="14" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="106" y="152" width="14" height="14" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="76" y="140" width="22" height="15" fill="#92400E" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="102" y="140" width="22" height="15" fill="#92400E" stroke="#2B1E1A" stroke-width="2.5"/>
         `;
       }
 
-      // 표정
+      // 신발 (y: 166 ~ 180)
+      let shoesSvg = '';
+      if (shoes === 'shoes_red') {
+        shoesSvg = `
+          <rect x="73" y="166" width="24" height="12" rx="3" fill="#EF4444" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="103" y="166" width="24" height="12" rx="3" fill="#EF4444" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="73" y="174" width="24" height="4" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="1.5"/>
+          <rect x="103" y="174" width="24" height="4" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="1.5"/>
+        `;
+      } else if (shoes === 'shoes_boots') {
+        shoesSvg = `
+          <rect x="74" y="158" width="22" height="20" rx="2" fill="#FACC15" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="104" y="158" width="22" height="20" rx="2" fill="#FACC15" stroke="#2B1E1A" stroke-width="2.5"/>
+        `;
+      } else if (shoes === 'shoes_ribbon') {
+        shoesSvg = `
+          <rect x="74" y="166" width="23" height="12" rx="3" fill="#FB7185" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="103" y="166" width="23" height="12" rx="3" fill="#FB7185" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="81" y="164" width="8" height="4" fill="#FFF1F2" stroke="#2B1E1A" stroke-width="1.2"/>
+          <rect x="111" y="164" width="8" height="4" fill="#FFF1F2" stroke="#2B1E1A" stroke-width="1.2"/>
+        `;
+      } else if (shoes === 'shoes_wing') {
+        shoesSvg = `
+          <rect x="73" y="164" width="24" height="14" rx="3" fill="#F59E0B" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="103" y="164" width="24" height="14" rx="3" fill="#F59E0B" stroke="#2B1E1A" stroke-width="2.5"/>
+          <polygon points="73,168 62,162 66,172" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="1.5"/>
+          <polygon points="127,168 138,162 134,172" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="1.5"/>
+        `;
+      } else {
+        shoesSvg = `
+          <rect x="74" y="166" width="23" height="12" rx="3" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="103" y="166" width="23" height="12" rx="3" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="74" y="174" width="23" height="4" fill="#94A3B8" stroke="#2B1E1A" stroke-width="1.5"/>
+          <rect x="103" y="174" width="23" height="4" fill="#94A3B8" stroke="#2B1E1A" stroke-width="1.5"/>
+        `;
+      }
+
+      // 상의 (y: 108 ~ 142) — 멜빵바지 착용 시 멜빵 아래 레이어
+      let topSvg = '';
+      if (top === 'top_stripe') {
+        topSvg = `
+          <rect x="72" y="108" width="56" height="34" rx="4" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="74" y="116" width="52" height="5" fill="#3B82F6"/>
+          <rect x="74" y="126" width="52" height="5" fill="#3B82F6"/>
+          <rect x="74" y="136" width="52" height="4" fill="#3B82F6"/>
+        `;
+      } else if (top === 'top_farmer') {
+        topSvg = `
+          <rect x="72" y="108" width="56" height="34" rx="4" fill="#FDE68A" stroke="#2B1E1A" stroke-width="2.5"/>
+          <line x1="86" y1="108" x2="86" y2="142" stroke="#F59E0B" stroke-width="3"/>
+          <line x1="114" y1="108" x2="114" y2="142" stroke="#F59E0B" stroke-width="3"/>
+          <line x1="72" y1="124" x2="128" y2="124" stroke="#F59E0B" stroke-width="3"/>
+        `;
+      } else if (top === 'top_hoodie') {
+        topSvg = `
+          <rect x="70" y="108" width="60" height="34" rx="5" fill="#FB7185" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="86" y="124" width="28" height="14" rx="3" fill="#F43F5E" stroke="#2B1E1A" stroke-width="1.5"/>
+          <line x1="94" y1="112" x2="94" y2="122" stroke="#FFF1F2" stroke-width="2"/>
+          <line x1="106" y1="112" x2="106" y2="122" stroke="#FFF1F2" stroke-width="2"/>
+        `;
+      } else if (top === 'top_school') {
+        topSvg = `
+          <rect x="72" y="108" width="56" height="34" rx="4" fill="#1E3A8A" stroke="#2B1E1A" stroke-width="2.5"/>
+          <polygon points="90,108 100,122 110,108" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="1.5"/>
+          <rect x="97" y="114" width="6" height="12" fill="#EF4444"/>
+        `;
+      } else if (top === 'top_cape') {
+        topSvg = `
+          <rect x="72" y="108" width="56" height="34" rx="4" fill="#1D4ED8" stroke="#2B1E1A" stroke-width="2.5"/>
+          <polygon points="100,115 103,122 110,122 104,126 106,133 100,129 94,133 96,126 90,122 97,122" fill="#FACC15" stroke="#2B1E1A" stroke-width="1"/>
+        `;
+      } else {
+        topSvg = `
+          <rect x="72" y="108" width="56" height="34" rx="4" fill="#22C55E" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="91" y="116" width="18" height="16" rx="9" fill="#DCFCE7"/>
+          <text x="100" y="129" text-anchor="middle" font-size="11">🌱</text>
+        `;
+      }
+
+      // 표정 (머리 중심 y: 74)
       let faceSvg = '';
       if (face === 'face_wink') {
         faceSvg = `
-          <ellipse cx="84" cy="86" rx="4.8" ry="5.5" fill="#1F2937"/>
-          <circle cx="82.5" cy="84" r="1.8" fill="#FFFFFF"/>
-          <path d="M108 86 Q115 79 122 86" fill="none" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="75" cy="96" r="8" fill="url(#${uid}cheek)"/>
-          <circle cx="125" cy="96" r="8" fill="url(#${uid}cheek)"/>
-          <path d="M90 101 Q100 111 110 101" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+          <rect x="82" y="70" width="6" height="8" fill="#1F2937"/>
+          <rect x="83" y="71" width="2" height="2" fill="#FFFFFF"/>
+          <path d="M108 74 Q114 68 120 74" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="square"/>
+          <circle cx="75" cy="84" r="7" fill="url(#${uid}cheek)"/>
+          <circle cx="125" cy="84" r="7" fill="url(#${uid}cheek)"/>
+          <path d="M91 88 Q100 96 109 88" fill="none" stroke="#9A3412" stroke-width="2.8"/>
         `;
       } else if (face === 'face_star') {
         faceSvg = `
-          <ellipse cx="84" cy="86" rx="5.5" ry="6.2" fill="#1E1B4B"/>
-          <ellipse cx="116" cy="86" rx="5.5" ry="6.2" fill="#1E1B4B"/>
-          <polygon points="84,81 85.4,84.4 89,84.8 86.2,87 87,90.5 84,88.6 81,90.5 81.8,87 79,84.8 82.6,84.4" fill="#FEF08A"/>
-          <polygon points="116,81 117.4,84.4 121,84.8 118.2,87 119,90.5 116,88.6 113,90.5 113.8,87 111,84.8 114.6,84.4" fill="#FEF08A"/>
-          <circle cx="75" cy="97" r="8" fill="url(#${uid}cheek)"/>
-          <circle cx="125" cy="97" r="8" fill="url(#${uid}cheek)"/>
-          <path d="M89 101 Q100 113 111 101" fill="#FB7185" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="84" y="79" text-anchor="middle" font-size="12">✨</text>
+          <text x="116" y="79" text-anchor="middle" font-size="12">✨</text>
+          <circle cx="75" cy="84" r="7" fill="url(#${uid}cheek)"/>
+          <circle cx="125" cy="84" r="7" fill="url(#${uid}cheek)"/>
+          <path d="M90 88 Q100 98 110 88" fill="#FB7185" stroke="#2B1E1A" stroke-width="2"/>
         `;
       } else if (face === 'face_cool') {
         faceSvg = `
-          <rect x="70" y="78" width="26" height="16" rx="6" fill="#111827" stroke="#374151" stroke-width="1.5"/>
-          <rect x="104" y="78" width="26" height="16" rx="6" fill="#111827" stroke="#374151" stroke-width="1.5"/>
-          <line x1="96" y1="84" x2="104" y2="84" stroke="#111827" stroke-width="3"/>
-          <line x1="74" y1="82" x2="82" y2="82" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"/>
-          <line x1="108" y1="82" x2="116" y2="82" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"/>
-          <path d="M91 103 Q102 109 112 100" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+          <rect x="72" y="67" width="24" height="14" rx="2" fill="#111827" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="104" y="67" width="24" height="14" rx="2" fill="#111827" stroke="#2B1E1A" stroke-width="2"/>
+          <line x1="96" y1="72" x2="104" y2="72" stroke="#111827" stroke-width="3"/>
+          <path d="M91 89 Q102 95 111 87" fill="none" stroke="#9A3412" stroke-width="2.8"/>
         `;
       } else {
         faceSvg = `
-          <ellipse cx="84" cy="86" rx="4.8" ry="5.5" fill="#1F2937"/>
-          <ellipse cx="116" cy="86" rx="4.8" ry="5.5" fill="#1F2937"/>
-          <circle cx="82.5" cy="84" r="1.8" fill="#FFFFFF"/>
-          <circle cx="114.5" cy="84" r="1.8" fill="#FFFFFF"/>
-          <circle cx="75" cy="96" r="8" fill="url(#${uid}cheek)"/>
-          <circle cx="125" cy="96" r="8" fill="url(#${uid}cheek)"/>
-          <path d="M90 101 Q100 110 110 101" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+          <rect x="82" y="70" width="6" height="8" fill="#1F2937"/>
+          <rect x="112" y="70" width="6" height="8" fill="#1F2937"/>
+          <rect x="83" y="71" width="2" height="2" fill="#FFFFFF"/>
+          <rect x="113" y="71" width="2" height="2" fill="#FFFFFF"/>
+          <circle cx="75" cy="84" r="7" fill="url(#${uid}cheek)"/>
+          <circle cx="125" cy="84" r="7" fill="url(#${uid}cheek)"/>
+          <path d="M91 88 Q100 96 109 88" fill="none" stroke="#9A3412" stroke-width="2.8"/>
         `;
       }
 
-      // 모자
+      // 모자·안경
       let hatSvg = '';
       if (hat === 'hat_sprout') {
         hatSvg = `
-          <path d="M100 48 Q100 31 93 23" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M94 25 Q78 16 74 26 Q82 34 94 25 Z" fill="#4ADE80" stroke="#16A34A" stroke-width="1.3"/>
-          <path d="M97 29 Q113 18 119 27 Q110 37 97 29 Z" fill="#22C55E" stroke="#15803D" stroke-width="1.3"/>
-          <circle cx="82" cy="24" r="1.8" fill="#FFFFFF" opacity="0.8"/>
+          <path d="M100 38 L100 22" stroke="#15803D" stroke-width="3.5"/>
+          <rect x="84" y="16" width="14" height="8" rx="3" fill="#4ADE80" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="102" y="18" width="14" height="8" rx="3" fill="#22C55E" stroke="#2B1E1A" stroke-width="2"/>
+        `;
+      } else if (hat === 'hat_glasses') {
+        hatSvg = `
+          <circle cx="85" cy="74" r="11" fill="rgba(255,255,255,0.25)" stroke="#2B1E1A" stroke-width="3"/>
+          <circle cx="115" cy="74" r="11" fill="rgba(255,255,255,0.25)" stroke="#2B1E1A" stroke-width="3"/>
+          <line x1="96" y1="74" x2="104" y2="74" stroke="#2B1E1A" stroke-width="3"/>
         `;
       } else if (hat === 'hat_straw') {
         hatSvg = `
-          <ellipse cx="100" cy="54" rx="48" ry="11" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
-          <path d="M70 52 Q74 23 100 23 Q126 23 130 52 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
-          <path d="M72 44 L128 44 L129 50 L71 50 Z" fill="#EF4444"/>
-          <path d="M80 33 Q100 30 120 33" fill="none" stroke="#EAB308" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <ellipse cx="100" cy="44" rx="46" ry="9" fill="#FDE047" stroke="#2B1E1A" stroke-width="2.5"/>
+          <path d="M72 42 Q76 18 100 18 Q124 18 128 42 Z" fill="#FACC15" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="73" y="36" width="54" height="5" fill="#EF4444"/>
         `;
       } else if (hat === 'hat_berry') {
         hatSvg = `
-          <path d="M66 56 Q70 25 100 25 Q130 25 134 56 Z" fill="#F43F5E" stroke="#BE123C" stroke-width="1.5"/>
-          <ellipse cx="100" cy="56" rx="35" ry="6.5" fill="#E11D48"/>
-          <circle cx="86" cy="40" r="1.8" fill="#FEF08A"/>
-          <circle cx="102" cy="34" r="1.8" fill="#FEF08A"/>
-          <circle cx="115" cy="43" r="1.8" fill="#FEF08A"/>
-          <path d="M93 26 L100 17 L107 26 Q100 29 93 26 Z" fill="#22C55E" stroke="#15803D" stroke-width="1"/>
+          <path d="M68 46 Q72 20 100 20 Q128 20 132 46 Z" fill="#F43F5E" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="68" y="42" width="64" height="6" fill="#E11D48" stroke="#2B1E1A" stroke-width="2"/>
+          <path d="M94 20 L100 12 L106 20 Z" fill="#22C55E" stroke="#2B1E1A" stroke-width="1.5"/>
         `;
       } else if (hat === 'hat_crown') {
         hatSvg = `
-          <polygon points="73,53 77,23 91,37 100,18 109,37 123,23 127,53" fill="#FACC15" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="73" y="48" width="54" height="6" rx="2" fill="#F59E0B"/>
-          <circle cx="100" cy="40" r="4.5" fill="#EF4444" stroke="#FFF" stroke-width="1"/>
-          <circle cx="84" cy="43" r="3.2" fill="#3B82F6" stroke="#FFF" stroke-width="0.8"/>
-          <circle cx="116" cy="43" r="3.2" fill="#22C55E" stroke="#FFF" stroke-width="0.8"/>
+          <polygon points="75,42 78,16 91,29 100,12 109,29 122,16 125,42" fill="#FACC15" stroke="#2B1E1A" stroke-width="2.5"/>
+          <circle cx="100" cy="32" r="3.5" fill="#EF4444"/>
         `;
       }
 
@@ -219,72 +326,50 @@
       let propSvg = '';
       if (prop === 'prop_can') {
         propSvg = `
-          <g transform="translate(0, 2)">
-            <rect x="135" y="136" width="24" height="19" rx="5" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>
-            <path d="M135 144 L122 132" stroke="#0284C7" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="120" cy="130" r="3.5" fill="#7DD3FC" stroke="#0284C7" stroke-width="1.2"/>
-            <path d="M159 138 Q168 145 159 152" fill="none" stroke="#0284C7" stroke-width="3.2"/>
-            <circle cx="115" cy="137" r="2" fill="#38BDF8"/>
-            <circle cx="119" cy="142" r="1.8" fill="#38BDF8"/>
-          </g>
+          <rect x="136" y="122" width="22" height="17" fill="#38BDF8" stroke="#2B1E1A" stroke-width="2.2"/>
+          <path d="M136 128 L124 118" stroke="#0284C7" stroke-width="4"/>
         `;
       } else if (prop === 'prop_basket') {
         propSvg = `
-          <path d="M130 140 L164 140 L157 165 L137 165 Z" fill="#D97706" stroke="#78350F" stroke-width="2"/>
-          <line x1="133" y1="148" x2="161" y2="148" stroke="#92400E" stroke-width="1.5"/>
-          <line x1="135" y1="156" x2="159" y2="156" stroke="#92400E" stroke-width="1.5"/>
-          <path d="M134 140 Q147 120 160 140" fill="none" stroke="#78350F" stroke-width="3.2"/>
-          <circle cx="141" cy="137" r="6" fill="#EF4444" stroke="#B91C1C" stroke-width="1"/>
-          <circle cx="152" cy="137" r="6" fill="#F97316" stroke="#C2410C" stroke-width="1"/>
-          <circle cx="147" cy="132" r="5" fill="#4ADE80" stroke="#15803D" stroke-width="1"/>
+          <path d="M132 126 L162 126 L156 146 L138 146 Z" fill="#D97706" stroke="#2B1E1A" stroke-width="2.2"/>
+          <circle cx="142" cy="123" r="5" fill="#EF4444" stroke="#2B1E1A" stroke-width="1.5"/>
+          <circle cx="152" cy="123" r="5" fill="#F97316" stroke="#2B1E1A" stroke-width="1.5"/>
         `;
       } else if (prop === 'prop_wand') {
         propSvg = `
-          <line x1="140" y1="166" x2="158" y2="120" stroke="#9333EA" stroke-width="4.5" stroke-linecap="round"/>
-          <polygon points="159,107 163,116 173,116 165,122 168,131 159,125 150,131 153,122 145,116 155,116" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5"/>
-          <circle cx="146" cy="110" r="2.2" fill="#FEF08A"/>
-          <circle cx="173" cy="130" r="2" fill="#FDE047"/>
+          <line x1="142" y1="148" x2="156" y2="108" stroke="#9333EA" stroke-width="4"/>
+          <polygon points="157,97 160,105 168,105 162,110 164,118 157,113 150,118 152,110 146,105 154,105" fill="#FDE047" stroke="#2B1E1A" stroke-width="1.8"/>
         `;
       }
 
-      // 일러스트 반려동물
+      // 반려동물
       let petSvg = '';
       if (pet === 'pet_chick') {
         petSvg = `
-          <g transform="translate(22, 136)">
-            <ellipse cx="22" cy="28" rx="14" ry="13" fill="#FDE047" stroke="#EAB308" stroke-width="1.5"/>
-            <circle cx="22" cy="15" r="10" fill="#FEF08A" stroke="#EAB308" stroke-width="1.5"/>
-            <circle cx="18" cy="14" r="1.8" fill="#1F2937"/>
-            <circle cx="26" cy="14" r="1.8" fill="#1F2937"/>
-            <polygon points="20,17 24,17 22,20" fill="#F97316"/>
-            <path d="M9 28 Q5 24 11 22" fill="#FACC15" stroke="#EAB308" stroke-width="1.2"/>
+          <g transform="translate(14, 144)">
+            <rect x="8" y="16" width="22" height="18" rx="4" fill="#FDE047" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="10" y="4" width="18" height="15" rx="4" fill="#FEF08A" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="14" y="9" width="3" height="3" fill="#1F2937"/><rect x="21" y="9" width="3" height="3" fill="#1F2937"/>
+            <rect x="17" y="12" width="4" height="3" fill="#F97316"/>
           </g>
         `;
       } else if (pet === 'pet_bunny') {
         petSvg = `
-          <g transform="translate(20, 128)">
-            <ellipse cx="16" cy="12" rx="4.5" ry="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-            <ellipse cx="28" cy="12" rx="4.5" ry="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-            <ellipse cx="16" cy="13" rx="2.2" ry="8" fill="#FDA4AF"/>
-            <ellipse cx="28" cy="13" rx="2.2" ry="8" fill="#FDA4AF"/>
-            <ellipse cx="22" cy="36" rx="13" ry="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-            <circle cx="22" cy="24" r="11" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-            <circle cx="18" cy="23" r="1.8" fill="#1F2937"/>
-            <circle cx="26" cy="23" r="1.8" fill="#1F2937"/>
-            <ellipse cx="22" cy="26" rx="2" ry="1.3" fill="#FB7185"/>
+          <g transform="translate(14, 138)">
+            <rect x="11" y="0" width="6" height="14" rx="2" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="21" y="0" width="6" height="14" rx="2" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="8" y="24" width="22" height="16" rx="4" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="9" y="11" width="20" height="15" rx="4" fill="#FFFFFF" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="14" y="16" width="3" height="3" fill="#1F2937"/><rect x="21" y="16" width="3" height="3" fill="#1F2937"/>
           </g>
         `;
       } else if (pet === 'pet_dog') {
         petSvg = `
-          <g transform="translate(18, 132)">
-            <ellipse cx="11" cy="20" rx="5" ry="10" transform="rotate(15 11 20)" fill="#92400E"/>
-            <ellipse cx="33" cy="20" rx="5" ry="10" transform="rotate(-15 33 20)" fill="#92400E"/>
-            <ellipse cx="22" cy="34" rx="14" ry="12" fill="#D97706" stroke="#92400E" stroke-width="1.4"/>
-            <circle cx="22" cy="20" r="12" fill="#F59E0B" stroke="#92400E" stroke-width="1.4"/>
-            <circle cx="17.5" cy="18" r="2" fill="#1F2937"/>
-            <circle cx="26.5" cy="18" r="2" fill="#1F2937"/>
-            <ellipse cx="22" cy="22" rx="3" ry="2" fill="#1F2937"/>
-            <path d="M19 25 Q22 28 25 25" fill="none" stroke="#78350F" stroke-width="1.5" stroke-linecap="round"/>
+          <g transform="translate(14, 140)">
+            <rect x="8" y="22" width="24" height="16" rx="4" fill="#D97706" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="9" y="8" width="22" height="17" rx="4" fill="#F59E0B" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="14" y="13" width="3" height="3" fill="#1F2937"/><rect x="23" y="13" width="3" height="3" fill="#1F2937"/>
+            <rect x="18" y="17" width="4" height="3" fill="#1F2937"/>
           </g>
         `;
       }
@@ -294,19 +379,20 @@
           ${defs}
           ${bgSvg}
           ${capeBack}
-          <!-- 목 & 팔 (픽셀 아웃라인) -->
-          <rect x="92" y="112" width="16" height="14" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
-          <rect x="52" y="136" width="18" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
-          <rect x="130" y="136" width="18" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
-          ${outfitSvg}
-          <!-- 귀 -->
-          <rect x="56" y="78" width="12" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
-          <rect x="132" y="78" width="12" height="18" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
-          <!-- 머리 (16비트 픽셀 외곽선) -->
-          <circle cx="100" cy="86" r="38" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="3.2"/>
-          <!-- 자연스러운 앞머리 & 옆머리 -->
-          <path d="M60 84 Q60 44 100 44 Q140 44 140 84 Q128 66 114 68 Q106 58 98 68 Q84 60 72 70 Q64 76 60 84 Z" fill="url(#${uid}hair)" stroke="#2B1E1A" stroke-width="2.5"/>
-          <path d="M78 55 Q98 48 118 55" fill="none" stroke="#78492A" stroke-width="2.5" stroke-linecap="square" opacity="0.7"/>
+          ${hairBack}
+          <!-- 팔 -->
+          <rect x="56" y="112" width="16" height="24" rx="3" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
+          <rect x="128" y="112" width="16" height="24" rx="3" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2.5"/>
+          <!-- 신발 & 하의 & 상의 -->
+          ${shoesSvg}
+          ${topSvg}
+          ${bottomSvg}
+          <!-- 목 & 귀 & 머리 -->
+          <rect x="92" y="100" width="16" height="10" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="58" y="68" width="10" height="14" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2"/>
+          <rect x="132" y="68" width="10" height="14" rx="2" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="2"/>
+          <circle cx="100" cy="74" r="35" fill="url(#${uid}skin)" stroke="#2B1E1A" stroke-width="3"/>
+          ${hairFront}
           ${faceSvg}
           ${hatSvg}
           ${propSvg}

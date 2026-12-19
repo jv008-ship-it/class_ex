@@ -32,6 +32,22 @@
       if (!raw) return createInitialState();
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.students)) return createInitialState();
+      // 새 아바타 슬롯(hair, top, bottom, shoes) 호환 마이그레이션
+      const defaults = {
+        hair: 'hair_short',
+        top: 'top_basic',
+        bottom: 'bottom_basic',
+        shoes: 'shoes_basic'
+      };
+      parsed.students.forEach((stu) => {
+        stu.equipped = stu.equipped || {};
+        stu.ownedAvatarItems = stu.ownedAvatarItems || [];
+        Object.entries(defaults).forEach(([slot, itemId]) => {
+          if (!stu.equipped[slot]) stu.equipped[slot] = itemId;
+          if (!stu.ownedAvatarItems.includes(itemId)) stu.ownedAvatarItems.push(itemId);
+        });
+      });
+      parsed.shopItems = clone(window.KKUM_DATA.SHOP_ITEMS);
       return parsed;
     } catch (e) {
       return createInitialState();
@@ -308,8 +324,18 @@
         exp: 0,
         roleId: roleId || (state.roles[0] ? state.roles[0].id : ''),
         roleStatus: 'idle',
-        equipped: { bg: 'bg_meadow', outfit: 'outfit_basic', face: 'face_smile', hat: 'hat_none', prop: 'prop_none', pet: 'pet_none' },
-        ownedAvatarItems: ['bg_meadow', 'outfit_basic', 'face_smile', 'hat_none', 'prop_none', 'pet_none'],
+        equipped: {
+          bg: 'bg_meadow',
+          hair: 'hair_short',
+          face: 'face_smile',
+          top: 'top_basic',
+          bottom: 'bottom_basic',
+          shoes: 'shoes_basic',
+          hat: 'hat_none',
+          prop: 'prop_none',
+          pet: 'pet_none'
+        },
+        ownedAvatarItems: ['bg_meadow', 'hair_short', 'face_smile', 'top_basic', 'bottom_basic', 'shoes_basic', 'hat_none', 'prop_none', 'pet_none'],
         farmInventory: { seed_strawberry: 1, care_water: 2, care_sun: 2 },
         farmDecors: [],
         activeFarmDecors: [],

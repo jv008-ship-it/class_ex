@@ -35,12 +35,15 @@ window.KKUM_DATA = {
 
   // 캐릭터 커스터마이징 부위
   AVATAR_SLOTS: [
-    { id: 'bg', label: '배경' },
-    { id: 'outfit', label: '의상' },
-    { id: 'face', label: '표정' },
-    { id: 'hat', label: '모자·헤어' },
-    { id: 'prop', label: '손 소품' },
-    { id: 'pet', label: '반려동물' }
+    { id: 'hair', label: '💇 헤어' },
+    { id: 'top', label: '👕 상의' },
+    { id: 'bottom', label: '👖 하의' },
+    { id: 'shoes', label: '👟 신발' },
+    { id: 'face', label: '😊 표정' },
+    { id: 'hat', label: '🧢 모자·안경' },
+    { id: 'prop', label: '🎒 소품' },
+    { id: 'pet', label: '🐥 펫' },
+    { id: 'bg', label: '🌿 배경' }
   ],
 
   // 상점 아이템 카탈로그
@@ -51,11 +54,35 @@ window.KKUM_DATA = {
     { id: 'bg_sunset', category: 'character', slot: 'bg', name: '노을빛 언덕', price: 110, minLevel: 2, desc: '따뜻한 주황빛 노을 배경이에요.', emoji: '🌇' },
     { id: 'bg_star', category: 'character', slot: 'bg', name: '별빛 밤하늘', price: 180, minLevel: 3, desc: '반짝이는 별이 가득한 밤하늘!', emoji: '🌌' },
 
-    // --- 캐릭터: 의상 ---
-    { id: 'outfit_basic', category: 'character', slot: 'outfit', name: '꿈나무 티셔츠', price: 0, minLevel: 1, desc: '편안한 기본 연두색 티셔츠예요.', emoji: '👕', defaultOwned: true },
-    { id: 'outfit_farmer', category: 'character', slot: 'outfit', name: '꼬마 농부 멜빵바지', price: 80, minLevel: 1, desc: '과일 농장에 딱 어울리는 멜빵바지!', emoji: '👖' },
-    { id: 'outfit_hoodie', category: 'character', slot: 'outfit', name: '딸기 후드티', price: 120, minLevel: 2, desc: '달콤한 분홍색 딸기 후드티예요.', emoji: '🧥' },
-    { id: 'outfit_cape', category: 'character', slot: 'outfit', name: '황금 망토', price: 220, minLevel: 4, desc: '멋진 꿈나무 영웅의 황금 망토!', emoji: '🦸' },
+    // --- 캐릭터: 헤어 ---
+    { id: 'hair_short', category: 'character', slot: 'hair', name: '단정 갈색 숏컷', price: 0, minLevel: 1, desc: '기본 단정한 갈색 머리예요.', emoji: '🧑', defaultOwned: true },
+    { id: 'hair_bob', category: 'character', slot: 'hair', name: '상큼 단발머리', price: 50, minLevel: 1, desc: '귀여운 똑단발 스타일이에요.', emoji: '👧' },
+    { id: 'hair_twin', category: 'character', slot: 'hair', name: '양갈래 리본 머리', price: 80, minLevel: 1, desc: '발랄한 양갈래 묶음 머리!', emoji: '🎀' },
+    { id: 'hair_blonde', category: 'character', slot: 'hair', name: '반짝 금발 웨이브', price: 110, minLevel: 2, desc: '화사한 노란빛 웨이브 헤어예요.', emoji: '👱' },
+    { id: 'hair_pink', category: 'character', slot: 'hair', name: '솜사탕 핑크 헤어', price: 150, minLevel: 3, desc: '달콤한 분홍색 특별 염색 머리!', emoji: '🌸' },
+    { id: 'hair_spiky', category: 'character', slot: 'hair', name: '멋쟁이 스파이크 헤어', price: 130, minLevel: 2, desc: '활기차고 멋진 뾰족 머리!', emoji: '⚡' },
+
+    // --- 캐릭터: 상의 ---
+    { id: 'top_basic', category: 'character', slot: 'top', name: '꿈나무 반 티셔츠', price: 0, minLevel: 1, desc: '편안한 기본 연두색 티셔츠예요.', emoji: '👕', defaultOwned: true },
+    { id: 'top_stripe', category: 'character', slot: 'top', name: '파랑 줄무늬 티셔츠', price: 60, minLevel: 1, desc: '시원한 바다 느낌의 스트라이프 티!', emoji: '👔' },
+    { id: 'top_farmer', category: 'character', slot: 'top', name: '체크 농부 셔츠', price: 80, minLevel: 1, desc: '농장 일하기 딱 좋은 체크 셔츠!', emoji: '🦺' },
+    { id: 'top_hoodie', category: 'character', slot: 'top', name: '딸기 후드티', price: 120, minLevel: 2, desc: '달콤한 분홍색 딸기 후드티예요.', emoji: '🧥' },
+    { id: 'top_school', category: 'character', slot: 'top', name: '단정 칼라 조끼', price: 140, minLevel: 3, desc: '똑똑해 보이는 남색 니트 조끼!', emoji: '🎓' },
+    { id: 'top_cape', category: 'character', slot: 'top', name: '황금 영웅 망토', price: 220, minLevel: 4, desc: '멋진 꿈나무 영웅의 황금 망토!', emoji: '🦸' },
+
+    // --- 캐릭터: 하의 ---
+    { id: 'bottom_basic', category: 'character', slot: 'bottom', name: '편한 면 반바지', price: 0, minLevel: 1, desc: '활동하기 편한 기본 반바지예요.', emoji: '🩳', defaultOwned: true },
+    { id: 'bottom_jeans', category: 'character', slot: 'bottom', name: '튼튼 청바지', price: 65, minLevel: 1, desc: '어디에나 잘 어울리는 파란 청바지!', emoji: '👖' },
+    { id: 'bottom_skirt', category: 'character', slot: 'bottom', name: '빨간 체크 치마', price: 85, minLevel: 1, desc: '산뜻하고 귀여운 체크 주름치마!', emoji: '👗' },
+    { id: 'bottom_overalls', category: 'character', slot: 'bottom', name: '농부 멜빵 바지', price: 110, minLevel: 2, desc: '과일 농장에 찰떡인 멜빵 바지!', emoji: '🫐' },
+    { id: 'bottom_sport', category: 'character', slot: 'bottom', name: '번개 트레이닝 바지', price: 130, minLevel: 3, desc: '달리기 빠를 것 같은 줄무늬 바지!', emoji: '⚡' },
+
+    // --- 캐릭터: 신발 ---
+    { id: 'shoes_basic', category: 'character', slot: 'shoes', name: '하얀 기본 운동화', price: 0, minLevel: 1, desc: '깔끔한 기본 하얀 운동화예요.', emoji: '👟', defaultOwned: true },
+    { id: 'shoes_red', category: 'character', slot: 'shoes', name: '빨간 스니커즈', price: 55, minLevel: 1, desc: '톡톡 튀는 빨간색 운동화!', emoji: '🥾' },
+    { id: 'shoes_boots', category: 'character', slot: 'shoes', name: '노란 농부 장화', price: 75, minLevel: 1, desc: '물 줘도 젖지 않는 튼튼한 장화!', emoji: '👢' },
+    { id: 'shoes_ribbon', category: 'character', slot: 'shoes', name: '분홍 리본 구두', price: 100, minLevel: 2, desc: '아기자기한 리본이 달린 구두예요.', emoji: '🩰' },
+    { id: 'shoes_wing', category: 'character', slot: 'shoes', name: '황금 날개 부츠', price: 190, minLevel: 4, desc: '하늘을 날 것 같은 전설의 부츠!', emoji: '🪽' },
 
     // --- 캐릭터: 표정 ---
     { id: 'face_smile', category: 'character', slot: 'face', name: '방긋 웃는 얼굴', price: 0, minLevel: 1, desc: '기분 좋은 기본 미소예요.', emoji: '😊', defaultOwned: true },
@@ -63,9 +90,10 @@ window.KKUM_DATA = {
     { id: 'face_star', category: 'character', slot: 'face', name: '반짝반짝 눈빛', price: 90, minLevel: 2, desc: '호기심이 반짝이는 눈빛이에요.', emoji: '🤩' },
     { id: 'face_cool', category: 'character', slot: 'face', name: '선글라스 스웨그', price: 140, minLevel: 3, desc: '멋쟁이 선글라스 표정!', emoji: '😎' },
 
-    // --- 캐릭터: 모자·헤어 ---
-    { id: 'hat_none', category: 'character', slot: 'hat', name: '모자 벗기', price: 0, minLevel: 1, desc: '아무것도 쓰지 않은 단정한 모습이에요.', emoji: '🙂', defaultOwned: true },
+    // --- 캐릭터: 모자·안경 ---
+    { id: 'hat_none', category: 'character', slot: 'hat', name: '장식 없음', price: 0, minLevel: 1, desc: '아무것도 쓰지 않은 단정한 모습이에요.', emoji: '🙂', defaultOwned: true },
     { id: 'hat_sprout', category: 'character', slot: 'hat', name: '머리 위 새싹', price: 45, minLevel: 1, desc: '머리 위에 귀여운 새싹이 뿅!', emoji: '🌱' },
+    { id: 'hat_glasses', category: 'character', slot: 'hat', name: '동글이 뿔테 안경', price: 70, minLevel: 1, desc: '똑똑해 보이는 귀여운 뿔테 안경!', emoji: '👓' },
     { id: 'hat_straw', category: 'character', slot: 'hat', name: '농부 밀짚모자', price: 85, minLevel: 1, desc: '햇볕을 가려주는 시원한 밀짚모자!', emoji: '👒' },
     { id: 'hat_berry', category: 'character', slot: 'hat', name: '딸기 베레모', price: 130, minLevel: 2, desc: '새콤달콤 귀여운 딸기 모자예요.', emoji: '🍓' },
     { id: 'hat_crown', category: 'character', slot: 'hat', name: '꿈나무 왕관', price: 250, minLevel: 4, desc: '반짝이는 황금 왕관이에요.', emoji: '👑' },
@@ -134,8 +162,18 @@ window.KKUM_DATA = {
     exp: 0,
     roleId: s.roleId,
     roleStatus: 'idle',
-    equipped: { bg: 'bg_meadow', outfit: 'outfit_basic', face: 'face_smile', hat: 'hat_none', prop: 'prop_none', pet: 'pet_none' },
-    ownedAvatarItems: ['bg_meadow', 'outfit_basic', 'face_smile', 'hat_none', 'prop_none', 'pet_none'],
+    equipped: {
+      bg: 'bg_meadow',
+      hair: 'hair_short',
+      face: 'face_smile',
+      top: 'top_basic',
+      bottom: 'bottom_basic',
+      shoes: 'shoes_basic',
+      hat: 'hat_none',
+      prop: 'prop_none',
+      pet: 'pet_none'
+    },
+    ownedAvatarItems: ['bg_meadow', 'hair_short', 'face_smile', 'top_basic', 'bottom_basic', 'shoes_basic', 'hat_none', 'prop_none', 'pet_none'],
     farmInventory: { seed_strawberry: 1, care_water: 2, care_sun: 2 },
     farmDecors: [],
     activeFarmDecors: [],
